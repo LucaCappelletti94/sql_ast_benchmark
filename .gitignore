@@ -1,8 +1,7 @@
 # Build artifacts
 /target
 
-# Coverage report (cargo tarpaulin --out Xml)
-/cobertura.xml
+/lcov.info
 
 # Cargo lock (not needed for binaries/benchmarks)
 Cargo.lock

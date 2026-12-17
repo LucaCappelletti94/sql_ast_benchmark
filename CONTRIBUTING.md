@@ -87,7 +87,7 @@ Run the memory refresh first (it rewrites only those versions' entries in the me
 
 ```bash
 tar --zstd -xf datasets.tar.zst   # coverage runs the bench in smoke mode, which needs datasets/ present
-cargo tarpaulin                    # LLVM engine, includes the bench
+cargo llvm-cov --workspace --exclude timemachine --exclude sql_ast_benchmark_web --all-targets
 ```
 
-`tarpaulin.toml` runs the benchmark in verify-only mode (`--test`) under the LLVM engine, since the benchmark is the main exercise of the `BenchParser` layer. With the corpus present it covers `benches/parsing.rs` and `benches/batch_parsing.rs` (both in smoke mode) and the dialect-mapping / accept / reprint paths in `src/lib.rs`.
+`--all-targets` runs both benches in smoke mode, which covers the dialect-mapping, accept and reprint paths of the `BenchParser` layer.
