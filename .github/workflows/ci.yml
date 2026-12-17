@@ -100,25 +100,24 @@ jobs:
       - name: Install system dependencies
         run: sudo apt-get update && sudo apt-get install -y libfontconfig1-dev
       - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: llvm-tools-preview
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
         with:
           key: coverage
-      - name: Install cargo-tarpaulin
+      - name: Install cargo-llvm-cov
         uses: taiki-e/install-action@a4d3f3f761dcd95cce1b72cb61cb6d1963438177 # v2
         with:
-          tool: cargo-tarpaulin
+          tool: cargo-llvm-cov
       - name: Extract corpus
         run: tar --zstd -xf datasets.tar.zst
       - name: Run coverage
-        # Exclude timemachine: it links several sqlglot-rust versions side by side,
-        # each exporting the same unmangled extern "C" FFI symbols, which collide at
-        # link time once tarpaulin disables dead-code stripping. It has no unit tests
-        # of its own, so excluding it loses no coverage.
-        run: cargo tarpaulin --workspace --exclude timemachine --out Xml
+        # The benches run in smoke mode over the corpus, which covers the BenchParser layer.
+        run: cargo llvm-cov --workspace --exclude timemachine --exclude sql_ast_benchmark_web --all-targets --lcov --output-path lcov.info
       - name: Upload to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: LucaCappelletti94/sql_ast_benchmark
-          files: cobertura.xml
+          files: lcov.info
           fail_ci_if_error: false
