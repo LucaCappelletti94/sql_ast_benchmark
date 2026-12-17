@@ -185,7 +185,7 @@ pub fn Shell() -> Element {
                     "Report an issue"
                 }
                 span { class: "foot-note",
-                    "Corpus statements are drawn from each engine's own suites and samples, openly licensed (Apache-2.0, MIT, BSD, public domain, or CC-BY)."
+                    "Corpus files keep their upstream licenses, listed in the README."
                 }
             }
         }
